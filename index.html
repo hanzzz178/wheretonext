@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHERE TO NEXT? 下一站，去哪裡？</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FAF6EE; --cream2:#F2ECDF; --navy:#0B2545; --navy2:#13315C; --sky:#7EC8F0; --sky2:#DFF1FB;
+  --ink:#1B2A41; --muted:#6B7A90; --line:#E4DCCB; --white:#fff;
+  --r:22px; --shadow:0 10px 30px rgba(11,37,69,.10); --shadow2:0 22px 50px rgba(11,37,69,.18);
+  --serif:'Playfair Display','Noto Serif TC',serif; --sans:'Noto Sans TC',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* NAV */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav.top .in{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:var(--serif);font-weight:800;letter-spacing:.04em;font-size:20px;color:var(--navy)}
+.logo b{color:var(--sky);font-weight:800}
+.links{display:flex;gap:6px;align-items:center}
+.links a{padding:8px 16px;border-radius:999px;font-size:15px;font-weight:500;color:var(--navy2);transition:.25s;position:relative}
+.links a:hover{background:var(--sky2)}
+.links a.active{background:var(--navy);color:var(--cream)}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--sky);color:var(--navy);font-size:12px;font-weight:700;margin-left:6px;padding:0 5px}
+.burger{display:none;width:44px;height:44px;border-radius:12px;font-size:22px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:16px;transition:.3s;position:relative;overflow:hidden}
+.btn.primary{background:var(--navy);color:var(--cream);box-shadow:0 8px 22px rgba(11,37,69,.25)}
+.btn.primary:hover{background:var(--navy2);transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,37,69,.32)}
+.btn.sky{background:var(--sky);color:var(--navy)}
+.btn.sky:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(126,200,240,.55)}
+.btn.ghost{border:1.5px solid var(--navy);color:var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:var(--cream);transform:translateY(-3px)}
+.btn.sm{padding:9px 18px;font-size:14px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+
+/* PAGE */
+#app{min-height:70vh}
+.page{animation:pageIn .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+section.sec{padding:72px 0}
+.eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--navy2);font-weight:700;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--sky)}
+h1,h2,h3{font-family:var(--serif);color:var(--navy);line-height:1.2}
+h2.title{font-size:clamp(28px,4vw,42px);margin:10px 0 8px}
+.lead{color:var(--muted);font-size:17px;max-width:620px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:36px;flex-wrap:wrap}
+
+/* PHOTO PLACEHOLDER */
+.ph{position:relative;overflow:hidden;background-size:cover}
+.ph .lbl{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:26px;color:rgba(255,255,255,.55);letter-spacing:.1em}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+
+/* HERO */
+.hero{padding:64px 0 40px}
+.hero .grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(46px,7.4vw,92px);font-weight:800;letter-spacing:-.01em;line-height:1}
+.hero h1 em{font-style:italic;color:var(--sky);display:block}
+.hero .sub{font-family:'Noto Serif TC',serif;font-size:clamp(20px,2.6vw,28px);color:var(--navy2);margin:18px 0 14px;letter-spacing:.3em}
+.hero p.d{color:var(--muted);max-width:480px;font-size:17px;margin-bottom:34px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:36px;margin-top:44px}
+.stats div b{display:block;font-family:var(--serif);font-size:32px;color:var(--navy)}
+.stats div span{font-size:13px;color:var(--muted)}
+.collage{position:relative;height:540px}
+.collage .a{position:absolute;border-radius:200px 200px 24px 24px;box-shadow:var(--shadow2);transition:transform .5s}
+.collage .a:hover{transform:translateY(-8px) rotate(0)}
+.collage .a1{width:250px;height:380px;left:0;top:70px;transform:rotate(-4deg)}
+.collage .a2{width:270px;height:420px;left:200px;top:0;z-index:2;transform:rotate(2deg)}
+.collage .a3{width:230px;height:330px;right:0;top:200px;transform:rotate(5deg)}
+.collage .tag{position:absolute;z-index:3;background:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700;box-shadow:var(--shadow);color:var(--navy);animation:float 4s ease-in-out infinite}
+.collage .t1{left:10px;bottom:20px}.collage .t2{right:20px;top:30px;animation-delay:1.2s}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* CARDS */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.ccard{position:relative;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:.4s cubic-bezier(.2,.8,.2,1)}
+.ccard:hover{transform:translateY(-8px);box-shadow:var(--shadow2)}
+.ccard:hover .ph img{transform:scale(1.08)}
+.ccard .ph{height:240px}
+.ccard .body{padding:20px 22px 24px}
+.ccard .country{font-size:12px;letter-spacing:.15em;color:var(--navy2);font-weight:700}
+.ccard h3{font-size:24px;margin:2px 0}
+.ccard .en{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:15px}
+.ccard p{color:var(--muted);font-size:14px;margin:10px 0 14px;min-height:46px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:5px 12px;border-radius:999px;background:var(--sky2);color:var(--navy);font-size:13px;font-weight:500}
+.chip.dark{background:var(--navy);color:var(--cream)}
+.heart{position:absolute;right:14px;top:14px;z-index:4;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);font-size:20px;display:grid;place-items:center;transition:.25s;color:var(--navy);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.heart:hover{transform:scale(1.15)}
+.heart.on{background:var(--navy);color:#ff8fa3;animation:pop .4s}
+@keyframes pop{40%{transform:scale(1.35)}}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.step{background:#fff;border-radius:var(--r);padding:34px 30px;box-shadow:var(--shadow);transition:.3s}
+.step:hover{transform:translateY(-6px)}
+.step .n{font-family:var(--serif);font-size:54px;color:var(--sky);font-weight:800;line-height:1}
+.step h3{font-size:22px;margin:12px 0 8px}
+.step p{color:var(--muted);font-size:15px}
+.banner{background:var(--navy);color:var(--cream);border-radius:34px;padding:64px 48px;text-align:center;position:relative;overflow:hidden}
+.banner h2{color:var(--cream);font-size:clamp(28px,4vw,44px)}
+.banner p{color:#b9c8dc;margin:12px 0 28px}
+.banner::before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(var(--sky),transparent 70%);opacity:.25;right:-80px;top:-120px}
+
+/* QUIZ */
+.quiz{padding:40px 0 80px;max-width:980px;margin:0 auto}
+.prog-wrap{display:flex;align-items:center;gap:16px;margin-bottom:34px}
+.prog{flex:1;height:8px;background:var(--cream2);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--navy2));border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.prog-wrap span{font-weight:700;color:var(--navy);font-size:14px;white-space:nowrap}
+.quiz h2{font-size:clamp(28px,4vw,42px);margin-bottom:6px}
+.quiz .qsub{color:var(--muted);margin-bottom:30px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.opt{position:relative;background:#fff;border-radius:20px;overflow:hidden;text-align:left;border:2.5px solid transparent;box-shadow:var(--shadow);transition:.3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.opt:hover{transform:translateY(-6px);box-shadow:var(--shadow2)}
+.opt:hover .ph img{transform:scale(1.1)}
+.opt .ph,.opt .emo{height:130px}
+.opt .emo{display:grid;place-items:center;font-size:52px;background:linear-gradient(135deg,var(--sky2),#fff)}
+.opt .t{padding:14px 18px 18px}
+.opt .t b{display:block;font-size:17px;color:var(--navy)}
+.opt .t span{font-size:13px;color:var(--muted)}
+.opt.sel{border-color:var(--navy);background:var(--sky2)}
+.opt .ck{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:15px;transform:scale(0);transition:.25s}
+.opt.sel .ck{transform:scale(1)}
+.opts.slim .opt .ph,.opts.slim .opt .emo{height:92px}
+.qnav{display:flex;justify-content:space-between;margin-top:36px}
+
+/* RESULTS */
+.res-head{text-align:center;padding:50px 0 30px}
+.res-head h1{font-size:clamp(34px,5vw,56px)}
+.top1{display:grid;grid-template-columns:1.1fr 1fr;background:#fff;border-radius:34px;overflow:hidden;box-shadow:var(--shadow2);margin-bottom:28px}
+.top1 .ph{min-height:420px}
+.top1 .info{padding:40px}
+.rank{display:inline-block;background:var(--navy);color:var(--cream);padding:5px 16px;border-radius:99px;font-size:13px;font-weight:700;letter-spacing:.1em}
+.ring{--p:90;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--sky) calc(var(--p)*1%),#e8eef5 0);display:grid;place-items:center;flex:none}
+.ring span{width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:22px;color:var(--navy)}
+.rhead{display:flex;gap:18px;align-items:center;margin:14px 0}
+.rhead h2{font-size:38px}
+.reasons{list-style:none;margin:16px 0 20px}
+.reasons li{padding:8px 0 8px 30px;position:relative;font-size:15px;border-bottom:1px dashed var(--line)}
+.reasons li::before{content:"✦";position:absolute;left:0;color:var(--sky);font-size:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.rcard{background:#fff;border-radius:28px;overflow:hidden;box-shadow:var(--shadow);transition:.35s}
+.rcard:hover{transform:translateY(-6px);box-shadow:var(--shadow2)}
+.rcard .ph{height:210px}.rcard:hover .ph img{transform:scale(1.07)}
+.rcard .info{padding:24px 26px 28px}
+.rcard .rhead h2{font-size:28px}.rcard .ring{width:74px;height:74px}.rcard .ring span{width:58px;height:58px;font-size:17px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+
+/* EXPLORE */
+.page-title{padding:54px 0 24px}
+.page-title h1{font-size:clamp(34px,5vw,54px)}
+.filters{background:#fff;border-radius:var(--r);padding:22px 26px;box-shadow:var(--shadow);margin-bottom:34px;display:grid;gap:16px}
+.frow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.frow label{font-weight:700;color:var(--navy);min-width:70px;font-size:14px}
+.fchip{padding:7px 16px;border-radius:99px;border:1.5px solid var(--line);font-size:14px;transition:.2s;background:var(--cream)}
+.fchip:hover{border-color:var(--navy);transform:translateY(-2px)}
+.fchip.on{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.count{color:var(--muted);margin-bottom:18px;font-size:14px}
+.empty{text-align:center;padding:80px 20px;color:var(--muted)}
+.empty .big{font-size:64px}
+
+/* CITY */
+.chero{position:relative;height:min(68vh,560px);color:#fff}
+.chero .ph{position:absolute;inset:0}
+.chero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,37,69,.25),rgba(11,37,69,.78))}
+.chero .in{position:absolute;z-index:2;left:0;right:0;bottom:0;padding-bottom:46px}
+.chero h1{color:#fff;font-size:clamp(44px,8vw,96px)}
+.chero .en{font-family:var(--serif);font-style:italic;font-size:22px;opacity:.9}
+.chero .back{position:absolute;z-index:3;top:24px;left:28px;background:rgba(255,255,255,.9);color:var(--navy);padding:8px 18px;border-radius:99px;font-size:14px;font-weight:700;transition:.25s}
+.chero .back:hover{transform:translateX(-4px)}
+.cgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;padding:56px 0}
+.panel{background:#fff;border-radius:var(--r);padding:30px;box-shadow:var(--shadow);margin-bottom:24px}
+.panel h3{font-size:22px;margin-bottom:14px}
+.panel p{color:#3b4a60}
+.bar{display:grid;grid-template-columns:90px 1fr 30px;align-items:center;gap:12px;margin:10px 0;font-size:14px}
+.bar div{height:9px;background:var(--cream2);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--navy2));border-radius:9px}
+.spots{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.spot{background:var(--cream);border-radius:18px;padding:20px;transition:.3s;border:1px solid var(--line)}
+.spot:hover{background:var(--sky2);transform:translateY(-4px)}
+.spot .n{font-family:var(--serif);color:var(--sky);font-size:30px;font-weight:800;line-height:1}
+.spot b{display:block;margin:6px 0 4px;color:var(--navy)}
+.spot span{font-size:14px;color:var(--muted)}
+.side{position:sticky;top:90px;align-self:start}
+.kv{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);font-size:15px;gap:14px}
+.kv span:first-child{color:var(--muted)}.kv b{color:var(--navy);text-align:right}
+.bud{margin:12px 0}
+.bud .l{display:flex;justify-content:space-between;font-size:14px}
+.bud .t{height:10px;border-radius:9px;background:var(--cream2);margin-top:4px;overflow:hidden}
+.bud .t i{display:block;height:100%;border-radius:9px;background:var(--navy2)}
+.total{font-family:var(--serif);font-size:32px;color:var(--navy);font-weight:800}
+
+/* PLANNER */
+.pl-top{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+select,input[type=text],input[type=time]{font-family:inherit;font-size:15px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);outline:none;transition:.2s}
+select:focus,input:focus{border-color:var(--sky);box-shadow:0 0 0 4px rgba(126,200,240,.3)}
+.stepper{display:flex;align-items:center;gap:12px;background:#fff;padding:6px 8px;border-radius:99px;border:1.5px solid var(--line)}
+.stepper button{width:34px;height:34px;border-radius:50%;background:var(--sky2);font-weight:700;font-size:18px;transition:.2s}
+.stepper button:hover{background:var(--navy);color:#fff}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;margin-bottom:22px}
+.tab{padding:10px 22px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-weight:700;white-space:nowrap;transition:.25s}
+.tab:hover{transform:translateY(-2px);border-color:var(--navy)}
+.tab.on{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.pl-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:28px}
+.tl{list-style:none;position:relative;margin-left:8px}
+.tl::before{content:"";position:absolute;left:51px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:50px 18px 1fr auto;gap:14px;align-items:center;padding:12px 0;animation:pageIn .4s}
+.tl .tm{font-weight:700;color:var(--navy2);font-size:14px}
+.tl .dot{width:14px;height:14px;border-radius:50%;background:var(--sky);border:3px solid #fff;box-shadow:0 0 0 2px var(--sky);z-index:1}
+.tl .ct{background:var(--cream);padding:12px 18px;border-radius:14px}
+.tl .ct b{color:var(--navy)}
+.tl .x{width:32px;height:32px;border-radius:50%;color:var(--muted);transition:.2s}
+.tl .x:hover{background:#ffe3e3;color:#c0392b}
+.addrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.addrow input[type=text]{flex:1;min-width:140px}
+.sug{display:flex;flex-direction:column;gap:10px}
+.sug button{text-align:left;padding:12px 16px;border-radius:14px;background:var(--cream);border:1px solid var(--line);transition:.25s;font-size:14px}
+.sug button:hover{background:var(--sky2);transform:translateX(4px)}
+.sug button b{display:block;color:var(--navy)}
+
+/* FOOT / TOAST */
+footer{background:var(--navy);color:#b9c8dc;padding:48px 0;margin-top:40px}
+footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .logo{color:var(--cream)}
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,40px);background:var(--navy);color:#fff;padding:12px 26px;border-radius:99px;font-weight:500;opacity:0;pointer-events:none;transition:.35s;z-index:99;box-shadow:var(--shadow2);max-width:90vw}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* MOBILE */
+@media(max-width:900px){
+  .wrap{padding:0 18px}
+  .burger{display:block}
+  .links{position:absolute;left:0;right:0;top:70px;background:var(--cream);flex-direction:column;align-items:stretch;padding:12px 18px 20px;border-bottom:1px solid var(--line);display:none;box-shadow:var(--shadow)}
+  nav.top.open .links{display:flex}
+  .links a{padding:14px 18px;font-size:16px}
+  .hero{padding:34px 0 10px}
+  .hero .grid,.cgrid,.pl-grid,.top1,.row2{grid-template-columns:1fr}
+  .collage{height:400px;transform:scale(.8);transform-origin:top center;margin-bottom:-60px}
+  .collage .a1{width:190px;height:290px;left:0;top:60px}
+  .collage .a2{width:210px;height:330px;left:150px}
+  .collage .a3{width:170px;height:250px;right:0;top:170px}
+  .grid3,.steps{grid-template-columns:1fr}
+  .grid4{grid-template-columns:1fr 1fr}
+  .stats{gap:22px}
+  section.sec{padding:48px 0}
+  .top1 .ph{min-height:260px}.top1 .info{padding:26px}
+  .spots{grid-template-columns:1fr}
+  .side{position:static}
+  .banner{padding:44px 24px}
+  .opts{grid-template-columns:1fr 1fr;gap:12px}
+  .opt .ph,.opt .emo{height:100px}
+  .opt .t{padding:10px 12px 14px}.opt .t b{font-size:15px}
+  .frow label{width:100%}
+  .tl li{grid-template-columns:46px 14px 1fr auto;gap:8px}
+  .tl::before{left:49px}
+  .chero{height:420px}
+}
+/* ===== 手札風覆蓋 ===== */
+:root{
+  --cream:#F4EFE6; --cream2:#EAE3D5; --navy:#2B2A26; --navy2:#4A463E;
+  --sky:#B5472E; --sky2:#EFE2D6; --ink:#2B2A26; --muted:#7A7466; --line:#D9D0BF;
+  --r:4px; --shadow:none; --shadow2:none;
+}
+nav.top{backdrop-filter:none;background:var(--cream)}
+.btn,.links a,.chip,.fchip,.tab,.badge,.rank,.chero .back,.stepper,.stepper button{border-radius:3px}
+.ccard,.step,.panel,.rcard,.filters,.top1,.opt,.spot,.banner{border-radius:4px}
+.ccard,.step,.panel,.rcard,.filters,.top1,.opt{box-shadow:none;border:1px solid var(--line)}
+.btn.primary{box-shadow:none}
+.btn.primary:hover,.btn.ghost:hover,.btn.sky:hover{transform:none;box-shadow:none}
+.ccard:hover,.rcard:hover,.step:hover,.opt:hover,.spot:hover{transform:none}
+.ccard:hover{border-color:var(--ink)}
+.ccard:hover .ph img,.rcard:hover .ph img,.opt:hover .ph img{transform:none}
+.collage .a{border-radius:2px;box-shadow:none}
+.collage .a1,.collage .a2,.collage .a3{transform:none}
+.collage .tag,.stats{display:none}
+.banner::before{display:none}
+.banner p,footer{color:#cfc7b6}
+.btn.sky,.badge{color:#fff}
+.chero::after{background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.7))}
+.opt .emo{font-family:var(--serif);font-size:44px;font-weight:700;color:var(--sky);background:var(--cream2);border-bottom:1px solid var(--line)}
+.opt.sel .emo{background:var(--sky2)}
+</style>
+</head>
+</style>
+</head>
+<body>
+
+<nav class="top" id="nav">
+  <div class="wrap in">
+    <a href="#/" class="logo">WHERE TO <b>NEXT?</b></a>
+    <button class="burger" data-a="burger" aria-label="選單">☰</button>
+    <div class="links">
+      <a href="#/" data-r="home">首頁</a>
+      <a href="#/quiz" data-r="quiz">開始測驗</a>
+      <a href="#/explore" data-r="explore">探索目的地</a>
+      <a href="#/favorites" data-r="favorites">收藏<span class="badge" id="favCount">0</span></a>
+      <a href="#/planner" data-r="planner">行程規劃</a>
+    </div>
+  </div>
+</nav>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap in">
+    <div><div class="logo">WHERE TO NEXT?</div><div style="font-size:14px;margin-top:6px">下一站，去哪裡？ · 找到屬於你的旅行靈感</div></div>
+    <div style="font-size:13px">© 2026 Where To Next · 預算為估算值，實際花費依季節與匯率而異</div>
+  </div>
+</footer>
+<div id="toast"></div>
+
+<script>
+/* ============ DATA ============ */
+// st:[放鬆,文化,美食,自然,都會] ac:[美食,歷史,購物,自然,藝術,夜生活,海灘,樂園] who:[獨旅,情侶,家庭,朋友]
+// bud:[機票,住宿,餐飲,交通與活動] (5天，每人，新台幣) 圖片可自行替換 img 網址
+const U = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=75`;
+const CITIES = [
+ {id:'tokyo',name:'東京',en:'Tokyo',c:'日本',cc:'jp',h:210,img:'images/Tokyo.jpeg',tag:'潮流與傳統交織的不夜城',
+  desc:'從澀谷十字路口到淺草古寺，東京把最前衛的流行文化與最日常的職人精神放在同一座城市。美食、購物、動漫與夜生活一次滿足，是第一次去日本的經典選擇。',
+  st:[3,4,5,2,5],ac:[5,4,5,1,4,4,0,4],cl:'mild',days:[4,7],pace:3,who:[5,4,4,5],bud:[16000,20000,11000,8000],
+  season:'3–5 月櫻花季、10–11 月楓紅最美；夏季悶熱、冬季乾冷晴朗',
+  spots:[['淺草寺與仲見世通','東京最古老的寺院，沿途小吃與和風雜貨'],['澀谷 SKY 展望台','俯瞰十字路口與富士山的夜景'],['teamLab Planets','全身投入的沉浸式光影藝術'],['築地場外市場','壽司、玉子燒與海鮮丼的早餐聖地']]},
+ {id:'osaka',name:'大阪',en:'Osaka',c:'日本',cc:'jp',h:20,img:'images/Osaka.jpg', tag:'天下の台所，吃不完的歡樂',
+  desc:'章魚燒、大阪燒、串炸，大阪人把「吃」當成生活哲學。這裡親切熱鬧、步調輕鬆，還有環球影城與京都、奈良近在咫尺，是親子與朋友同遊的好選擇。',
+  st:[3,3,5,1,4],ac:[5,3,5,1,2,4,0,5],cl:'warm',days:[3,5],pace:2,who:[4,4,5,5],bud:[15000,16000,10000,7000],
+  season:'春秋氣候宜人；夏季炎熱但祭典多；冬季偏冷但人潮較少',
+  spots:[['道頓堀','招牌看板與街頭小吃的夜晚主場'],['大阪城公園','天守閣與護城河，春天賞櫻名所'],['日本環球影城','任天堂世界與哈利波特園區'],['黑門市場','新鮮海產與和牛串燒現場吃']]},
+ {id:'hokkaido',name:'北海道',en:'Hokkaido',c:'日本',cc:'jp',h:200,img:'images/Hokkaido.jpg',tag:'雪原、海鮮與無邊的大地',
+  desc:'夏有薰衣草花海、冬有雪祭與粉雪，北海道的四季都是一幅畫。再加上海膽、帝王蟹、哈密瓜與拉麵，是自然與美食兼得的度假勝地。',
+  st:[5,2,4,5,1],ac:[5,1,2,5,1,1,0,2],cl:'cool',days:[5,8],pace:1,who:[3,5,5,4],bud:[18000,20000,12000,9000],
+  season:'6–8 月花海與涼夏、12–2 月滑雪與雪祭；建議自駕或搭配鐵路周遊券',
+  spots:[['小樽運河','懷舊倉庫與玻璃工藝，傍晚點燈浪漫'],['富良野・美瑛花田','夏季薰衣草與丘陵絕景'],['函館山夜景','世界三大夜景之一'],['札幌狸小路與拉麵橫丁','逛街之後來碗味噌拉麵']]},
+ {id:'seoul',name:'首爾',en:'Seoul',c:'韓國',cc:'kr',h:260,img:'images/Seoul.jpg',tag:'韓流、街頭美食與不打烊的活力',
+  desc:'古宮與高樓並立，咖啡廳、選物店、炸雞與烤肉讓人一路吃逛。飛行時間短、交通方便，是週末小旅行與初訪者的首選。',
+  st:[3,3,5,1,5],ac:[5,3,5,1,3,5,0,3],cl:'mild',days:[3,5],pace:3,who:[5,5,3,5],bud:[12000,14000,8000,6000],
+  season:'4–5 月、9–10 月最舒適；冬季極冷但有雪景，夏季多雨',
+  spots:[['景福宮與韓服體驗','穿上韓服漫步朝鮮王朝宮殿'],['北村韓屋村','傳統屋瓦與市景的完美構圖'],['明洞與弘大','購物、美妝與街頭表演'],['南山首爾塔','掛上愛情鎖，俯瞰首爾全景']]},
+ {id:'busan',name:'釜山',en:'Busan',c:'韓國',cc:'kr',h:195,img:'images/Busan.jpg',tag:'海岸線上的港都慢旅行',
+  desc:'有海灘、漁市、彩色山城與海邊寺廟，步調比首爾慢，海鮮與豬肉湯飯讓人回味。適合想看海又不想太趕的旅人。',
+  st:[4,2,4,3,3],ac:[5,2,3,3,2,3,5,2],cl:'mild',days:[3,5],pace:2,who:[3,4,4,5],bud:[12000,13000,8000,5000],
+  season:'7–8 月海邊最熱鬧、5–6 月與 9–10 月氣候宜人；冬季海風偏冷',
+  spots:[['海雲台海水浴場','夏天海灘，冬天也適合散步'],['甘川洞文化村','色彩繽紛的山坡聚落與壁畫'],['海東龍宮寺','少見的海岸寺廟，日出絕美'],['札嘎其魚市場','現撈海鮮就地料理']]},
+ {id:'jeju',name:'濟州島',en:'Jeju',c:'韓國',cc:'kr',h:150,img:'images/Jeju.jpeg',tag:'火山島上的療癒假期',
+  desc:'橘子園、油菜花、玄武岩海岸與漢拿山，濟州島是韓國人也愛的度假島。租台車、泡咖啡廳、看日出，把節奏放到最慢。',
+  st:[5,1,3,5,0],ac:[4,1,2,5,2,1,4,1],cl:'mild',days:[3,5],pace:1,who:[3,5,5,4],bud:[12000,15000,9000,8000],
+  season:'3–4 月油菜花、10–11 月橘子與芒草；夏季多雨、冬季風大',
+  spots:[['城山日出峰','登頂看海上日出，世界自然遺產'],['涉地可支','電視劇取景的海岸草原'],['漢拿山','韓國最高峰，四季景色各異'],['牛島','騎單車環島，花生冰淇淋必吃']]},
+ {id:'rome',name:'羅馬',en:'Rome',c:'義大利',cc:'it',h:25,img:U('photo-1552832230-c0197dd311b5'),tag:'走進永恆之城的歷史現場',
+  desc:'兩千年的帝國遺跡就在街角：競技場、萬神殿、許願池。再配上手工義大利麵、冰淇淋與一杯濃縮咖啡，每一步都像在翻閱歷史書。',
+  st:[3,5,5,2,3],ac:[5,5,3,1,5,3,0,0],cl:'warm',days:[4,6],pace:2,who:[4,5,3,4],bud:[35000,24000,14000,9000],
+  season:'4–6 月與 9–10 月最舒適；7–8 月酷熱且人潮多',
+  spots:[['羅馬競技場','古羅馬角鬥士傳奇的舞台'],['梵蒂岡博物館','西斯汀禮拜堂與聖彼得大教堂'],['特萊維許願池','丟一枚硬幣，許下重返羅馬的願望'],['納沃納廣場','巴洛克噴泉與街頭藝人']]},
+ {id:'paris',name:'巴黎',en:'Paris',c:'法國',cc:'fr',h:230,img:U('photo-1502602898657-3e91760cbb34'),tag:'浪漫、藝術與咖啡香',
+  desc:'羅浮宮、奧賽、塞納河畔的書攤與街角的可頌，巴黎把藝術融進日常。走累了就坐進咖啡館，看人來人往，是最經典的浪漫之旅。',
+  st:[3,5,5,1,5],ac:[5,5,5,1,5,4,0,2],cl:'mild',days:[5,7],pace:2,who:[4,5,3,4],bud:[38000,28000,16000,10000],
+  season:'4–6 月與 9–10 月最宜人；夏季觀光客多，冬季有聖誕市集',
+  spots:[['艾菲爾鐵塔','白天登高、夜晚閃爍的城市地標'],['羅浮宮','蒙娜麗莎與無數世界級珍藏'],['蒙馬特與聖心堂','藝術家聚集的山丘小鎮'],['塞納河遊船','從水上欣賞巴黎的歷史天際線']]},
+ {id:'barcelona',name:'巴塞隆納',en:'Barcelona',c:'西班牙',cc:'es',h:35,img:U('photo-1583422409516-2895a77efded'),tag:'高第奇想與地中海陽光',
+  desc:'聖家堂、奎爾公園、哥德區小巷與海灘，在這裡建築、美食、夜生活與海風並存。塔帕斯小酒館一家接一家，夜晚永遠熱鬧。',
+  st:[4,4,5,3,4],ac:[5,4,4,2,5,5,5,1],cl:'warm',days:[4,6],pace:2,who:[4,5,3,5],bud:[36000,24000,14000,9000],
+  season:'5–6 月與 9–10 月最佳；夏季海灘季，冬季溫和少人潮',
+  spots:[['聖家堂','高第畢生之作，光影絢麗的內部'],['奎爾公園','馬賽克彩磚與俯瞰全城的平台'],['哥德區與聖荷西市場','中世紀巷弄與新鮮食材市集'],['巴塞隆納海灘','午後曬太陽、傍晚喝一杯桑格莉亞']]},
+ {id:'brisbane',name:'布里斯本',en:'Brisbane',c:'澳洲',cc:'au',h:45,img:'images/Brisbane.jpg',tag:'陽光河岸與親近動物的悠閒',
+  desc:'一年超過 280 天的晴天，市區就有人工沙灘、河岸步道與咖啡廳。抱無尾熊、看袋鼠，再順遊黃金海岸，適合家庭與喜愛自然的旅人。',
+  st:[5,2,3,5,2],ac:[3,1,3,5,2,2,5,3],cl:'warm',days:[5,8],pace:1,who:[3,4,5,4],bud:[25000,22000,13000,9000],
+  season:'3–5 月、9–11 月最舒適；12–2 月炎熱多雨，6–8 月乾爽暖和',
+  spots:[['南岸公園','市中心的人工沙灘與河岸綠地'],['龍柏無尾熊保護區','近距離擁抱無尾熊與餵袋鼠'],['袋鼠角','攀岩與河景夜景的城市地標'],['摩頓島','搭船出海餵海豚、沙丘滑沙']]},
+ {id:'newyork',name:'紐約',en:'New York',c:'美國',cc:'us',h:215,img:'images/Nyc.jpeg',tag:'永遠不睡的世界之都',
+  desc:'百老匯、中央公園、博物館與各國料理，紐約每個街區都是一座小宇宙。節奏快、選擇多，適合想把城市體驗拉到極致的旅人。',
+  st:[2,4,4,2,5],ac:[4,4,5,2,5,5,0,4],cl:'mild',days:[5,8],pace:3,who:[4,4,4,5],bud:[42000,34000,18000,12000],
+  season:'9–11 月秋色與 4–6 月最宜人；12 月聖誕氣氛濃厚、冬季嚴寒',
+  spots:[['中央公園','都市中心的綠洲，四季皆美'],['大都會藝術博物館','橫跨五千年的世界級收藏'],['時代廣場與百老匯','霓虹與音樂劇的夜晚'],['布魯克林大橋','日落漫步，遠眺曼哈頓天際線']]},
+ {id:'london',name:'倫敦',en:'London',c:'英國',cc:'uk',h:220,img:'images/London.jpg',tag:'王室傳統與創意街頭',
+  desc:'大笨鐘、博物館（多數免費）、西區劇院與老市集，倫敦古典與前衛並存。下午茶、酒吧與創意街區，讓城市永遠有新鮮事。',
+  st:[2,5,3,2,5],ac:[3,5,4,2,5,5,0,3],cl:'cool',days:[5,8],pace:3,who:[4,4,4,4],bud:[38000,32000,17000,11000],
+  season:'5–9 月日照長、氣候涼爽；冬季偏冷多雨但有聖誕燈飾',
+  spots:[['大英博物館','羅塞塔石碑與木乃伊，免費入場'],['倫敦眼與泰晤士河','河岸散步與摩天輪視野'],['白金漢宮','衛兵交接儀式帶你感受王室風采'],['波多貝羅市集','古董、復古與彩色屋舍']]}
+];
+const byId = Object.fromEntries(CITIES.map(c=>[c.id,c]));
+const SK=['relax','culture','food','nature','city'], SL={relax:'悠閒放鬆',culture:'文化歷史',food:'美食饕客',nature:'自然風光',city:'都會潮流'};
+const AK=['food','history','shopping','nature','art','nightlife','beach','theme'], AL={food:'美食探索',history:'歷史古蹟',shopping:'購物逛街',nature:'自然風景',art:'藝術展覽',nightlife:'夜生活',beach:'海灘水上',theme:'主題樂園'};
+const WK=['solo','couple','family','friends'], WL={solo:'一個人',couple:'情侶',family:'家庭親子',friends:'朋友'};
+const CL={warm:'溫暖陽光',cool:'涼爽冬雪',mild:'溫和舒適'};
+const DAYS={short:[3,4],mid:[5,7],long:[8,10]};
+const total = c => c.bud.reduce((a,b)=>a+b,0);
+const cost = c => { const t = total(c); return t<=50000?1:t<=80000?2:3; };
+const COSTL = {1:'主打有去就好',2:'想玩的都要玩！',3:'最頂的都給我來一個'};
+const fmt = n => n.toLocaleString('en-US');
+const esc = s => String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+/* ============ QUESTIONS ============ */
+const Q = [
+ {key:'style',t:'你理想中的旅遊風格是？',s:'選一個最吸引你的主題',opts:[
+   {v:'relax',t:'悠閒放鬆',d:'慢慢走、發呆、充電',img:'images/snowdog.jpg'},{v:'culture',t:'文化歷史',d:'古蹟、博物館、故事',img:'images/museumdog.jpg'},
+   {v:'food',t:'美食饕客',d:'為了一碗麵飛一趟',img:'images/ramendog.jpg'},{v:'nature',t:'自然風光',d:'山海、花田、雪景',img:'images/walkingdog.jpg'},{v:'city',t:'都會潮流',d:'逛街、夜景、展覽',img:'images/shoppingdog.jpg'}]},
+ {key:'budget',t:'這趟旅行的預算大約是？',s:'機加酒加吃的',slim:1,opts:[
+   {v:1,t:'小孩版',d:'5 萬以內',e:'🪙'},{v:2,t:'初級大人版',d:'5–10萬',e:'💼'},{v:3,t:'高級大人版',d:'10萬以上',e:'💎'}]},
+ {key:'days',t:'你可以出遊幾天？',s:'天數會影響適合的目的地',slim:1,opts:[
+   {v:'short',t:'3–4 天',d:'週末小旅行',e:'🧳'},{v:'mid',t:'5–7 天',d:'標準假期',e:'🗓️'},{v:'long',t:'8 天以上',d:'長假深度遊',e:'🌏'}]},
+ {key:'pace',t:'你喜歡什麼樣的行程步調？',s:'每個人的節奏都不同',slim:1,opts:[
+   {v:1,t:'慢慢來',d:'一天 1–2 個景點',e:'🐢'},{v:2,t:'剛剛好',d:'有玩有休息',e:'🚶'},{v:3,t:'塞滿滿',d:'一天跑好幾個點',e:'🏃'}]},
+ {key:'acts',t:'你喜歡哪些活動？',s:'最多可選 3 項',multi:1,slim:1,opts:AK.map((k,i)=>({v:k,t:AL[k],d:'',e:['🍜','🏛️','🛍️','🌲','🎨','🍸','🏖️','🎢'][i]}))},
+ {key:'climate',t:'偏好什麼樣的氣候？',s:'天氣決定旅途的心情',slim:1,opts:[
+   {v:'warm',t:'溫暖陽光',d:'穿短袖出門',e:'☀️'},{v:'mild',t:'溫和舒適',d:'不冷不熱剛剛好',e:'🌤️'},{v:'cool',t:'涼爽冬雪',d:'想要圍巾與雪景',e:'❄️'}]},
+ {key:'who',t:'這次和誰一起出發？',s:'同行者會改變旅行的樣子',slim:1,opts:[
+   {v:'solo',t:'一個人',d:'自由自在',e:'🎒'},{v:'couple',t:'情侶／夫妻',d:'浪漫雙人行',e:'💑'},{v:'family',t:'家庭親子',d:'老老少少一起',e:'👨‍👩‍👧'},{v:'friends',t:'朋友',d:'揪團出遊',e:'🎉'}]}
+];
+
+/* ============ STATE ============ */
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let favs=store.get('wtn_favs',[]), plans=store.get('wtn_plans',{}), answers={}, step=0, results=store.get('wtn_results',null);
+let F={country:'all',style:'all',budget:'all'}, P={city:null,day:0};
+const app=document.getElementById('app');
+
+/* ============ HELPERS ============ */
+const ph = (c,extra='') => `<div class="ph ${extra}" style="background:linear-gradient(135deg,hsl(${c.h},55%,32%),hsl(${c.h+35},65%,62%))"><span class="lbl">${c.en}</span><img src="${c.img}" alt="${c.name}" loading="lazy" onerror="this.remove()"></div>`;
+const heart = id => `<button class="heart ${favs.includes(id)?'on':''}" data-a="fav" data-id="${id}" aria-label="收藏">${favs.includes(id)?'♥':'♡'}</button>`;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1900)}
+function card(c){
+  return `<article class="ccard">${heart(c.id)}<a href="#/city/${c.id}">${ph(c)}<div class="body"><div class="country">${c.c.toUpperCase()}</div><h3>${c.name}</h3><div class="en">${c.en}</div><p>${c.tag}</p><div class="chips"><span class="chip">${COSTL[cost(c)]}</span><span class="chip">${c.days[0]}–${c.days[1]} 天</span></div></div></a></article>`;
+}
+function updateNav(){document.getElementById('favCount').textContent=favs.length}
+
+/* ============ SCORING ============ */
+function score(c,a){
+  let s=0,r=[];
+  const sv=c.st[SK.indexOf(a.style)]; s+=sv; if(sv>=4) r.push(`${c.name}的「${SL[a.style]}」特質鮮明，正是你想要的旅遊風格`);
+  const bd=Math.abs(cost(c)-a.budget); s+=[3,1.5,0][bd]; if(bd===0) r.push(`預估 5 天花費約 NT$ ${fmt(total(c))}，落在你的預算範圍`);
+  const [lo,hi]=DAYS[a.days]; const gap=Math.max(0,Math.max(lo,c.days[0])-Math.min(hi,c.days[1]));
+  s+= gap===0?2:gap<=1?1:.3; if(gap===0) r.push(`建議停留 ${c.days[0]}–${c.days[1]} 天，與你的假期天數剛好吻合`);
+  const pd=Math.abs(c.pace-a.pace); s+=2*(1-pd/2); if(pd===0) r.push(['','適合慢活放鬆的步調','節奏適中、可玩可休','行程豐富，適合愛趕行程的你'][c.pace]);
+  const idx=a.acts.map(k=>AK.indexOf(k)); const avg=idx.reduce((t,i)=>t+c.ac[i],0)/idx.length; s+=6*avg/5;
+  const hit=a.acts.filter(k=>c.ac[AK.indexOf(k)]>=4).map(k=>AL[k]); if(hit.length) r.push(`${hit.join('、')}選擇豐富，貼近你喜歡的活動`);
+  s+= a.climate===c.cl?3:(a.climate==='mild'||c.cl==='mild')?1.5:0; if(a.climate===c.cl) r.push(`氣候偏「${CL[c.cl]}」，與你的偏好相符`);
+  const wv=c.who[WK.indexOf(a.who)]; s+=3*wv/5; if(wv>=4) r.push(`非常適合${WL[a.who]}同行的旅程`);
+  const pct=Math.min(99,Math.round(40+59*Math.pow(s/24,1.3)));
+  if(r.length<2) r.push(c.tag);
+  return {id:c.id,s,pct,r:r.slice(0,4)};
+}
+function recommend(a){return CITIES.map(c=>score(c,a)).sort((x,y)=>y.s-x.s)}
+
+/* ============ VIEWS ============ */
+function home(){
+  const pop=['tokyo','paris','jeju','barcelona','newyork','seoul'].map(i=>byId[i]);
+  return `<div class="page">
+  <section class="hero"><div class="wrap grid">
+    <div>
+      <div class="eyebrow">Travel Matchmaker</div>
+      <h1 style="margin-top:14px">WHERE TO<em>NEXT?</em></h1>
+      <div class="sub">下一站，去哪裡？</div>
+      <p class="d">回答 7 個輕鬆的小問題，我們從 12 座熱門城市中，為你挑出最契合的 3 個目的地，並幫你規劃每日行程。</p>
+      <div class="cta"><a class="btn primary" href="#/quiz">開始測驗 →</a><a class="btn ghost" href="#/explore">探索所有目的地</a></div>
+      <div class="stats"><div><b>12</b><span>精選城市</span></div><div><b>7</b><span>道偏好問題</span></div><div><b>3</b><span>最適合你的推薦</span></div></div>
+    </div>
+    <div class="collage">
+      <a href="#/city/paris" class="a a1">${ph(byId.paris,'')}</a>
+      <a href="#/city/tokyo" class="a a2">${ph(byId.tokyo,'')}</a>
+      <a href="#/city/newyork" class="a a3">${ph(byId.newyork,'')}</a>
+      <span class="tag t1">✈ 下一站，是你的</span><span class="tag t2">🌍 12 個城市</span>
+    </div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow">Popular</div><h2 class="title">熱門目的地</h2><p class="lead">大家最近都在收藏的城市，點進去看看你會不會心動。</p></div><a class="btn ghost sm" href="#/explore">查看全部 →</a></div>
+    <div class="grid3">${pop.map(card).join('')}</div>
+  </div></section>
+  <section class="sec" style="background:var(--cream2)"><div class="wrap">
+    <div class="eyebrow">How it works</div><h2 class="title">三步驟找到你的下一站</h2>
+    <div class="steps" style="margin-top:34px">
+      <div class="step"><div class="n">01</div><h3>回答旅遊問卷</h3><p>風格、預算、天數、步調、活動、氣候與同行者，每題點選圖片卡片即可。</p></div>
+      <div class="step"><div class="n">02</div><h3>取得專屬推薦</h3><p>系統依你的答案計算契合度，列出前三名城市、百分比與推薦原因。</p></div>
+      <div class="step"><div class="n">03</div><h3>收藏並規劃行程</h3><p>查看城市介紹、預算與景點，一鍵收藏並安排每日行程。</p></div>
+    </div>
+  </div></section>
+  <section class="sec"><div class="wrap"><div class="banner"><h2>還沒決定要去哪？</h2><p>只要 2 分鐘，讓 WHERE TO NEXT? 幫你決定。</p><a class="btn sky" href="#/quiz">立即開始測驗</a></div></div></section>
+  </div>`;
+}
+
+function quiz(){
+  const q=Q[step], cur=answers[q.key];
+  const sel = v => q.multi ? (cur||[]).includes(v) : cur===v;
+  const ok = q.multi ? (cur||[]).length>0 : cur!==undefined;
+  const opts=q.opts.map(o=>{
+    const top = o.img ? `<div class="ph"><img src="${o.img}" alt="${o.t}" loading="lazy"></div>` : `<div class="emo">${o.e}</div>`;
+    return `<button class="opt ${sel(o.v)?'sel':''}" data-a="opt" data-v="${o.v}">${top}<span class="ck">✓</span><div class="t"><b>${o.t}</b>${o.d?`<span>${o.d}</span>`:''}</div></button>`}).join('');
+  return `<div class="page wrap"><div class="quiz">
+    <div class="prog-wrap"><div class="prog"><i style="width:${(step+1)/Q.length*100}%"></i></div><span>第 ${step+1} / ${Q.length} 題</span></div>
+    <h2>${q.t}</h2><p class="qsub">${q.s}</p>
+    <div class="opts ${q.slim?'slim':''}">${opts}</div>
+    <div class="qnav"><button class="btn ghost" data-a="prev" ${step===0?'style="visibility:hidden"':''}>← 上一題</button>
+    <button class="btn primary" data-a="next" ${ok?'':'disabled'}>${step===Q.length-1?'看推薦結果 ✦':'下一題 →'}</button></div>
+  </div></div>`;
+}
+
+function resultsView(){
+  if(!results||!results.list){location.hash='#/quiz';return ''}
+  const L=results.list, a=results.answers;
+  const top=L.slice(0,3), rest=L.slice(3,6);
+  const mk=(r,i)=>{const c=byId[r.id];return {c,r}};
+  const t1=mk(top[0]);
+  const chips = c => `<div class="chips"><span class="chip">${COSTL[cost(c)]}</span><span class="chip">${c.days[0]}–${c.days[1]} 天</span><span class="chip">${CL[c.cl]}</span></div>`;
+  const feat = c => { const b=SK.map((k,i)=>[SL[k],c.st[i]]).sort((x,y)=>y[1]-x[1]).slice(0,3); return `<div class="chips" style="margin:10px 0">${b.map(x=>`<span class="chip dark">${x[0]}</span>`).join('')}</div>`};
+  const acts = c => `<div class="btns"><a class="btn primary sm" href="#/city/${c.id}">城市介紹</a><button class="btn ghost sm" data-a="fav" data-id="${c.id}">${favs.includes(c.id)?'♥ 已收藏':'♡ 收藏'}</button><a class="btn ghost sm" href="#/planner/${c.id}">規劃行程</a></div>`;
+  const small=(r,i)=>{const c=byId[r.id];return `<div class="rcard">${ph(c)}<div class="info"><span class="rank">NO.${i+2}</span><div class="rhead"><div class="ring" style="--p:${r.pct}"><span>${r.pct}%</span></div><div><h2>${c.name}</h2><div class="en" style="color:var(--muted);font-family:var(--serif);font-style:italic">${c.en} · ${c.c}</div></div></div>${feat(c)}<ul class="reasons">${r.r.slice(0,3).map(x=>`<li>${x}</li>`).join('')}</ul>${acts(c)}</div></div>`};
+  return `<div class="page wrap">
+    <div class="res-head"><div class="eyebrow" style="justify-content:center">Your Matches</div><h1 style="margin-top:10px">你的下一站，就在這裡</h1><p class="lead" style="margin:10px auto 0">依據你偏好「${SL[a.style]}、${CL[a.climate]}、${WL[a.who]}同行」的旅遊設定，我們為你挑選了：</p></div>
+    <div class="top1">${ph(t1.c)}<div class="info"><span class="rank">NO.1 最推薦</span>
+      <div class="rhead"><div class="ring" style="--p:${t1.r.pct}"><span>${t1.r.pct}%</span></div><div><h2>${t1.c.name}</h2><div class="en" style="color:var(--muted);font-family:var(--serif);font-style:italic">${t1.c.en} · ${t1.c.c}</div></div></div>
+      <p style="color:var(--muted)">${t1.c.tag}。${t1.c.desc}</p>${feat(t1.c)}
+      <ul class="reasons">${t1.r.r.map(x=>`<li>${x}</li>`).join('')}</ul>${acts(t1.c)}</div></div>
+    <div class="row2">${top.slice(1).map((r,i)=>small(r,i)).join('')}</div>
+    <div class="sec-head" style="margin-top:64px"><div><div class="eyebrow">More ideas</div><h2 class="title" style="font-size:30px">你可能也會喜歡</h2></div><button class="btn ghost sm" data-a="restart">重新測驗</button></div>
+    <div class="grid3" style="margin-bottom:70px">${rest.map(r=>card(byId[r.id])).join('')}</div>
+  </div>`;
+}
+
+function explore(){
+  const countries=[...new Set(CITIES.map(c=>c.c))];
+  let list=CITIES.filter(c=>(F.country==='all'||c.c===F.country)&&(F.style==='all'||c.st[SK.indexOf(F.style)]>=4)&&(F.budget==='all'||cost(c)===+F.budget));
+  const chipRow=(label,key,items)=>`<div class="frow"><label>${label}</label>${items.map(([v,t])=>`<button class="fchip ${F[key]===v?'on':''}" data-a="filter" data-k="${key}" data-v="${v}">${t}</button>`).join('')}</div>`;
+  return `<div class="page wrap"><div class="page-title"><div class="eyebrow">Explore</div><h1 style="margin-top:8px">探索目的地</h1><p class="lead">依國家、旅遊風格與預算，自己逛逛靈感。</p></div>
+   <div class="filters">
+    ${chipRow('國家','country',[['all','全部'],...countries.map(c=>[c,c])])}
+    ${chipRow('旅遊風格','style',[['all','全部'],...SK.map(k=>[k,SL[k]])])}
+    ${chipRow('預算','budget',[['all','全部'],['1','輕鬆'],['2','舒適'],['3','不設限']])}
+   </div>
+   <div class="count">共 ${list.length} 個目的地</div>
+   ${list.length?`<div class="grid3" style="margin-bottom:70px">${list.map(card).join('')}</div>`:`<div class="empty"><div class="big">🧭</div><h3>找不到符合條件的城市</h3><p>試著放寬篩選條件看看</p><button class="btn primary sm" style="margin-top:16px" data-a="resetf">清除篩選</button></div>`}
+  </div>`;
+}
+
+function cityView(id){
+  const c=byId[id]; if(!c){location.hash='#/explore';return ''}
+  const t=total(c), mx=Math.max(...c.bud), labels=['機票','住宿','餐飲','交通與活動'];
+  const sim=CITIES.filter(x=>x.id!==id).map(x=>({x,d:x.st.reduce((s,v,i)=>s+Math.abs(v-c.st[i]),0)})).sort((a,b)=>a.d-b.d).slice(0,3).map(o=>o.x);
+  return `<div class="page">
+   <div class="chero">${ph(c)}<a class="back" href="#/explore">← 返回</a><div class="wrap in"><div class="chips" style="margin-bottom:12px"><span class="chip">${c.c}</span><span class="chip">${COSTL[cost(c)]}</span></div><h1>${c.name}</h1><div class="en">${c.en} — ${c.tag}</div></div></div>
+   <div class="wrap cgrid"><div>
+     <div class="panel"><h3>城市特色</h3><p>${c.desc}</p><div style="margin-top:18px">${SK.map((k,i)=>`<div class="bar"><span>${SL[k]}</span><div><i style="width:${c.st[i]*20}%"></i></div><b>${c.st[i]}</b></div>`).join('')}</div></div>
+     <div class="panel"><h3>推薦景點</h3><div class="spots">${c.spots.map((s,i)=>`<div class="spot"><div class="n">0${i+1}</div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div>
+     <div class="panel"><h3>適合季節</h3><p>${c.season}</p></div>
+   </div>
+   <aside class="side"><div class="panel">
+     <div class="btns" style="margin-bottom:12px"><button class="btn ${favs.includes(id)?'primary':'ghost'}" data-a="fav" data-id="${id}" style="flex:1;justify-content:center">${favs.includes(id)?'♥ 已收藏':'♡ 收藏'}</button></div>
+     <a class="btn sky" href="#/planner/${id}" style="width:100%;justify-content:center">📅 規劃行程</a>
+     <div style="margin-top:18px"><div class="kv"><span>建議天數</span><b>${c.days[0]}–${c.days[1]} 天</b></div><div class="kv"><span>旅遊步調</span><b>${['','悠閒','適中','緊湊'][c.pace]}</b></div><div class="kv"><span>氣候類型</span><b>${CL[c.cl]}</b></div><div class="kv"><span>適合同行</span><b>${WK.filter((k,i)=>c.who[i]>=4).map(k=>WL[k]).join('、')}</b></div></div>
+   </div>
+   <div class="panel"><h3>預估預算</h3><div class="total">NT$ ${fmt(t)}</div><div style="font-size:13px;color:var(--muted);margin-bottom:10px">5 天・每人・含機票</div>
+     ${c.bud.map((v,i)=>`<div class="bud"><div class="l"><span>${labels[i]}</span><b>NT$ ${fmt(v)}</b></div><div class="t"><i style="width:${v/mx*100}%"></i></div></div>`).join('')}</div>
+   </aside></div>
+   <div class="wrap" style="padding-bottom:70px"><div class="sec-head"><h2 class="title" style="font-size:30px">類似的目的地</h2></div><div class="grid3">${sim.map(card).join('')}</div></div>
+  </div>`;
+}
+
+function favorites(){
+  const list=favs.map(i=>byId[i]).filter(Boolean);
+  return `<div class="page wrap"><div class="page-title"><div class="eyebrow">Wishlist</div><h1 style="margin-top:8px">我的收藏清單</h1><p class="lead">把心動的城市留在這裡，隨時開始規劃。</p></div>
+   ${list.length?`<div class="grid3" style="margin-bottom:70px">${list.map(c=>`<div>${card(c)}<a class="btn ghost sm" href="#/planner/${c.id}" style="margin-top:12px;width:100%;justify-content:center">📅 規劃 ${c.name} 行程</a></div>`).join('')}</div>`
+   :`<div class="empty"><div class="big">💙</div><h3>還沒有收藏任何城市</h3><p>去探索頁看看，點愛心就能收藏</p><a class="btn primary sm" style="margin-top:16px" href="#/explore">探索目的地</a></div>`}</div>`;
+}
+
+function getPlan(id){
+  if(!plans[id]) plans[id]={days:3,items:[[],[],[]]};
+  const p=plans[id]; while(p.items.length<p.days)p.items.push([]); return p;
+}
+function planner(id){
+  id = id && byId[id] ? id : (P.city || favs[0] || 'tokyo'); P.city=id;
+  const c=byId[id], p=getPlan(id); if(P.day>=p.days)P.day=0;
+  const items=p.items[P.day]||[];
+  const planned=new Set(p.items.flat().map(i=>i.n));
+  return `<div class="page wrap"><div class="page-title"><div class="eyebrow">Itinerary</div><h1 style="margin-top:8px">每日行程規劃</h1><p class="lead">選擇城市與天數，把想去的地方排進每一天。</p></div>
+   <div class="pl-top">
+    <select data-a="pcity" aria-label="選擇城市">${CITIES.map(x=>`<option value="${x.id}" ${x.id===id?'selected':''}>${x.name} ${x.en}${favs.includes(x.id)?' ♥':''}</option>`).join('')}</select>
+    <div class="stepper"><button data-a="dm">−</button><b>${p.days} 天</b><button data-a="dp">＋</button></div>
+    <button class="btn sky sm" data-a="auto">✨ 自動排程</button>
+    <button class="btn ghost sm" data-a="copy">📋 複製行程</button>
+   </div>
+   <div class="tabs">${Array.from({length:p.days},(_,i)=>`<button class="tab ${i===P.day?'on':''}" data-a="tab" data-i="${i}">Day ${i+1}</button>`).join('')}</div>
+   <div class="pl-grid">
+    <div class="panel"><h3>Day ${P.day+1} · ${c.name}</h3>
+     ${items.length?`<ul class="tl">${items.map((it,i)=>`<li><span class="tm">${esc(it.t)}</span><span class="dot"></span><div class="ct"><b>${esc(it.n)}</b>${it.d?`<div style="font-size:13px;color:var(--muted)">${esc(it.d)}</div>`:''}</div><button class="x" data-a="del" data-i="${i}" aria-label="刪除">✕</button></li>`).join('')}</ul>`:`<div class="empty" style="padding:40px 10px"><div class="big">🗺️</div><p>這天還沒有行程，從右邊加入景點吧</p></div>`}
+     <div class="addrow"><input type="time" id="newT" value="10:00"><input type="text" id="newN" placeholder="自訂行程，例如：午餐、逛街"><button class="btn primary sm" data-a="addc">加入</button></div>
+    </div>
+    <div class="panel"><h3>推薦景點</h3><div class="sug">${c.spots.map((s,i)=>`<button data-a="adds" data-i="${i}" ${planned.has(s[0])?'style="opacity:.5"':''}><b>${planned.has(s[0])?'✓ ':'＋ '}${s[0]}</b>${s[1]}</button>`).join('')}</div>
+     <a href="#/city/${id}" class="btn ghost sm" style="margin-top:16px">查看 ${c.name} 介紹</a></div>
+   </div></div>`;
+}
+function sortDay(p){p.items[P.day].sort((a,b)=>a.t.localeCompare(b.t))}
+function savePlans(){store.set('wtn_plans',plans)}
+
+/* ============ ROUTER ============ */
+function render(){
+  const h=location.hash.replace(/^#\/?/,'')||''; const [r,arg]=h.split('/');
+  let html='', key=r||'home';
+  switch(r){
+    case '': html=home(); break;
+    case 'quiz': html=quiz(); break;
+    case 'results': html=resultsView(); break;
+    case 'explore': html=explore(); break;
+    case 'city': html=cityView(arg); key='explore'; break;
+    case 'favorites': html=favorites(); break;
+    case 'planner': html=planner(arg); break;
+    default: html=home(); key='home';
+  }
+  app.innerHTML=html;
+  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('active',a.dataset.r===(key==='results'?'quiz':key)));
+  document.getElementById('nav').classList.remove('open');
+  updateNav();
+}
+function go(){window.scrollTo({top:0});render()}
+window.addEventListener('hashchange',go);
+
+/* ============ EVENTS ============ */
+function finishQuiz(){
+  const list=recommend(answers); results={answers:{...answers},list}; store.set('wtn_results',results);
+  location.hash='#/results';
+}
+document.addEventListener('change',e=>{
+  if(e.target.dataset.a==='pcity'){P.city=e.target.value;P.day=0;history.replaceState(null,'','#/planner/'+P.city);render()}
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-a]'); if(!t||t.tagName==='SELECT')return; const a=t.dataset.a;
+  if(a==='burger'){document.getElementById('nav').classList.toggle('open');return}
+  if(a==='fav'){
+    const id=t.dataset.id, on=favs.includes(id);
+    favs=on?favs.filter(x=>x!==id):[...favs,id]; store.set('wtn_favs',favs);
+    toast(on?`已從收藏移除 ${byId[id].name}`:`已收藏 ${byId[id].name} ♥`);
+    if(location.hash.startsWith('#/favorites')||location.hash.startsWith('#/city')||location.hash.startsWith('#/results')){const y=scrollY;render();scrollTo(0,y)}
+    else{document.querySelectorAll(`[data-a=fav][data-id=${id}]`).forEach(b=>{if(b.classList.contains('heart')){b.classList.toggle('on',!on);b.textContent=!on?'♥':'♡'}});updateNav()}
+    return;
+  }
+  if(a==='opt'){
+    const q=Q[step], o=q.opts.find(o=>String(o.v)===t.dataset.v);
+    if(q.multi){const cur=answers[q.key]||[];
+      if(cur.includes(o.v))answers[q.key]=cur.filter(x=>x!==o.v);
+      else if(cur.length>=3){toast('最多選 3 項喔');return}
+      else answers[q.key]=[...cur,o.v];
+      render();
+    }else{answers[q.key]=o.v;render();
+      clearTimeout(window._adv);window._adv=setTimeout(()=>{if(step<Q.length-1){step++;render()}},380)}
+    return;
+  }
+  if(a==='next'){clearTimeout(window._adv);if(step<Q.length-1){step++;render()}else finishQuiz()}
+  if(a==='prev'){clearTimeout(window._adv);step=Math.max(0,step-1);render()}
+  if(a==='restart'){answers={};step=0;location.hash='#/quiz';render()}
+  if(a==='filter'){F[t.dataset.k]=t.dataset.v;render()}
+  if(a==='resetf'){F={country:'all',style:'all',budget:'all'};render()}
+  // planner
+  if(a==='tab'){P.day=+t.dataset.i;render()}
+  if(a==='dp'){const p=getPlan(P.city);if(p.days<14){p.days++;p.items.push([]);savePlans();render()}}
+  if(a==='dm'){const p=getPlan(P.city);if(p.days>1){p.days--;p.items.length=p.days;savePlans();render()}}
+  if(a==='del'){const p=getPlan(P.city);p.items[P.day].splice(+t.dataset.i,1);savePlans();render()}
+  if(a==='addc'){const n=document.getElementById('newN').value.trim();if(!n){toast('請輸入行程名稱');return}
+    const p=getPlan(P.city);p.items[P.day].push({t:document.getElementById('newT').value||'10:00',n,d:''});sortDay(p);savePlans();render()}
+  if(a==='adds'){const c=byId[P.city],s=c.spots[+t.dataset.i],p=getPlan(P.city);
+    p.items[P.day].push({t:'10:00',n:s[0],d:s[1]});sortDay(p);savePlans();toast(`已加入 Day ${P.day+1}`);render()}
+  if(a==='auto'){const c=byId[P.city],p=getPlan(P.city);
+    p.items=Array.from({length:p.days},(_,d)=>[
+      {t:'09:30',n:c.spots[(d*2)%4][0],d:c.spots[(d*2)%4][1]},
+      {t:'12:30',n:'午餐：在地特色美食',d:'詢問當地人推薦的人氣餐廳'},
+      {t:'14:30',n:c.spots[(d*2+1)%4][0],d:c.spots[(d*2+1)%4][1]},
+      {t:'18:30',n:'晚餐與夜間散步',d:'享受城市夜晚的氣氛'}]);
+    savePlans();toast('已為你自動排好行程 ✨');render()}
+  if(a==='copy'){const c=byId[P.city],p=getPlan(P.city);
+    const txt=`${c.name} ${p.days} 天行程\n`+p.items.map((d,i)=>`\nDay ${i+1}\n`+(d.map(x=>`${x.t} ${x.n}`).join('\n')||'（尚未安排）')).join('\n');
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('已複製行程'),()=>toast('此瀏覽器無法自動複製'))}
+});
+document.getElementById('app').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='newN')document.querySelector('[data-a=addc]').click()});
+
+render();
+</script>
+</body>
+</html>
